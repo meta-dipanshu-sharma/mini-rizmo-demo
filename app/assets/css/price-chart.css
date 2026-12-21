@@ -1,0 +1,7 @@
+/* Styles for app/components/PriceChart.client.vue. */
+
+/* Chart.js sizes the canvas to this box, so it needs a position and a height. */
+.chart {
+  position: relative;
+  block-size: 320px;
+}

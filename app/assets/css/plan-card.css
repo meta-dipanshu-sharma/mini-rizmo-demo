@@ -1,0 +1,34 @@
+/* Styles for app/components/PlanCard.vue. */
+
+.refusal {
+  margin-block-end: 1.25rem;
+  padding-block-end: 1.25rem;
+  border-block-end: 1px solid var(--grid);
+
+  h2 { color: var(--bad); }
+}
+
+.window {
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-block: 1rem 1.25rem;
+}
+
+dt { color: var(--ink-2); font-size: 0.875rem; }
+dd { font-size: 1.25rem; font-weight: 600; }
+
+.saved { color: var(--good); }
+.explanation { max-inline-size: 65ch; text-wrap: pretty; }
+
+/* Responds to the card's own width, not the window's. */
+@container card (width < 30em) {
+  dl { grid-template-columns: 1fr; gap: 0.5rem; }
+  dl div { display: flex; justify-content: space-between; align-items: baseline; }
+}

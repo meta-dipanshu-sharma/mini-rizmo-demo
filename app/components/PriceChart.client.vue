@@ -16,8 +16,6 @@ let chart: Chart<'line'> | undefined
 let darkMode: MediaQueryList | undefined
 
 const css = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
-// Timestamps already carry Berlin local time, so labels don't depend on the viewer's time zone.
-const time = (iso: string) => iso.slice(11, 16)
 
 const windowPlugin: Plugin<'line'> = {
   id: 'window',
@@ -63,8 +61,8 @@ function draw() {
   const endOfDay = Date.parse(last.end)
   points.push({ x: endOfDay, y: last.eurPerMWh }) // carry the last step to the end of the day
   const ticks = slots
-    .filter(s => time(s.start).endsWith(':00') && Number(time(s.start).slice(0, 2)) % 3 === 0)
-    .map(s => ({ value: Date.parse(s.start), label: time(s.start) }))
+    .filter(s => clockTime(s.start).endsWith(':00') && Number(clockTime(s.start).slice(0, 2)) % 3 === 0)
+    .map(s => ({ value: Date.parse(s.start), label: clockTime(s.start) }))
   ticks.push({ value: endOfDay, label: '24:00' })
 
   chart = new Chart(canvas.value, {
@@ -115,7 +113,7 @@ function draw() {
           callbacks: {
             title: (items) => {
               const slot = slots[Math.min(items[0]?.dataIndex ?? 0, slots.length - 1)]!
-              return `${time(slot.start)}–${time(slot.end)}`
+              return `${clockTime(slot.start)}–${clockTime(slot.end)}`
             },
             label: item => `${item.parsed.y!.toFixed(2)} €/MWh`,
           },
@@ -145,6 +143,4 @@ watch(() => props.highlight, () => chart?.update())
   </div>
 </template>
 
-<style scoped>
-.chart { position: relative; height: 320px; }
-</style>
+<style scoped src="~/assets/css/price-chart.css"></style>

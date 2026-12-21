@@ -27,6 +27,8 @@ npm run dev
 | `server/utils/optimiser.ts` | Pure `findCheapestWindow()` |
 | `server/api/agent.post.ts` | Claude with one tool, `find_cheapest_window` |
 | `app/app.vue` | The page |
+| `app/components/` | The plan card and the price chart |
+| `app/assets/css/` | One stylesheet per component, plus shared colours and base styles in `main.css` |
 
 - Tomorrow's prices are normally published around 13:00 Berlin time. Before that the app uses
   `data/sample-prices.json` and says so on the page.
