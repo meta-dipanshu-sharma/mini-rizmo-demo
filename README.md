@@ -13,6 +13,22 @@ small language model turns the request into a call to a deterministic optimiser 
 the plan card comes straight from the optimiser, and a request that breaks a constraint is refused
 with a reason.
 
+## Tech stack
+
+| Area | Technology |
+| --- | --- |
+| Framework | Nuxt 4 (Vue 3) |
+| Language | TypeScript, strict mode |
+| Server | Nitro API routes, part of Nuxt |
+| AI agent | Groq API with `openai/gpt-oss-20b`, using tool calling |
+| Optimiser | Plain TypeScript, no AI |
+| Price data | Energy-Charts API (German day-ahead prices) |
+| Chart | Chart.js |
+| Styling | Plain CSS with light and dark mode, no UI library |
+| Testing | Vitest |
+| Hosting | Vercel, with Vercel Web Analytics |
+| Built with | Claude Code |
+
 ## How it was built
 
 The first working version was built quickly with [Claude Code](https://claude.com/claude-code) from a
@@ -23,8 +39,7 @@ in small steps:
 - Moved styles into one CSS file per component and improved accessibility.
 - Cached prices, and stopped calling the model when live prices are missing, to save tokens.
 - Moved the agent from Claude to `openai/gpt-oss-20b` on Groq, the smallest chat model there that fits.
-
-Built with Nuxt 4, TypeScript, Chart.js, Vitest and the Groq SDK.
+- 
 
 ## Run it
 
@@ -38,13 +53,6 @@ npm run dev
 
 `npm test` runs the unit tests and `npm run typecheck` checks the types.
 
-## Deploy to Vercel
-
-1. In Vercel, choose **Add New > Project** and import this repository. Nuxt is detected automatically.
-2. Under **Environment Variables**, add `NUXT_GROQ_API_KEY` with your key and mark it as sensitive.
-3. Deploy. If you add or change the key later, redeploy so it takes effect.
-
-Never commit the key. `.env` is only for your own machine and is ignored by git.
 
 ## How a request flows
 
