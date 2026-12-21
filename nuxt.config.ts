@@ -5,8 +5,8 @@ export default defineNuxtConfig({
   // Serve all CSS as one stylesheet. Nuxt can't inline scoped styles that live in separate files.
   features: { inlineStyles: false },
   runtimeConfig: {
-    // Server-only: never exposed to the browser. Set NUXT_ANTHROPIC_API_KEY in .env.
-    anthropicApiKey: '',
+    // Server-only: never exposed to the browser. Set NUXT_GROQ_API_KEY in .env, or in Vercel's settings.
+    groqApiKey: '',
   },
   app: {
     head: {
