@@ -30,8 +30,11 @@ npm run dev
 | `app/components/` | The plan card and the price chart |
 | `app/assets/css/` | One stylesheet per component, plus shared colours and base styles in `main.css` |
 
-- Tomorrow's prices are normally published around 13:00 Berlin time. Before that the app uses
-  `data/sample-prices.json` and says so on the page.
+- Tomorrow's prices are normally published around 13:00 Berlin time. Until then the chart shows
+  `data/sample-prices.json`, labelled as sample data, and requests are turned away before Claude is
+  called, so they cost nothing.
+- Live prices are cached for 1 hour and failed fetches for 1 minute, because the price API allows
+  about 2 requests a minute.
 - "Start as early as allowed" is the first window at or after the earliest start, or 00:00
   tomorrow if none is given.
 - The API key is read from `NUXT_ANTHROPIC_API_KEY` through `runtimeConfig` and stays on the server.

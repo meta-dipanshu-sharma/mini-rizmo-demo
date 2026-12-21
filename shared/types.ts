@@ -5,13 +5,24 @@ export interface PriceSlot {
   eurPerMWh: number
 }
 
-export interface PriceData {
-  /** 'sample' means the live API failed or tomorrow's prices are not published yet. */
-  source: 'live' | 'sample'
+interface PriceDay {
   /** Delivery day, YYYY-MM-DD in Europe/Berlin. */
   date: string
   prices: PriceSlot[]
 }
+
+export interface LivePrices extends PriceDay {
+  source: 'live'
+}
+
+/** A stand-in day for the chart only. No plans are made from it. */
+export interface SamplePrices extends PriceDay {
+  source: 'sample'
+  /** Why live prices are missing, worded for the user. */
+  problem: string
+}
+
+export type PriceData = LivePrices | SamplePrices
 
 export interface WindowRequest {
   loadKw: number
@@ -44,5 +55,5 @@ export interface AgentResponse {
   alternative: FeasibleWindow | null
   explanation: string
   /** The exact prices the plan was computed from. */
-  pricing: PriceData
+  pricing: LivePrices
 }

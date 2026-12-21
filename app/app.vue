@@ -66,7 +66,7 @@ async function submit() {
       <template v-if="pricing">
         <h2>German day-ahead prices, {{ day }}</h2>
         <p v-if="pricing.source === 'sample'" class="note">
-          Sample data. Tomorrow’s live prices are not available yet.
+          {{ errorMessage === pricing.problem ? '' : pricing.problem }} The chart shows sample data.
         </p>
         <ClientOnly>
           <PriceChart :prices="pricing.prices" :highlight="chosen" />

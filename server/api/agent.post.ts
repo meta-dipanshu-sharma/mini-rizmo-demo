@@ -23,6 +23,9 @@ export default defineEventHandler(async (event): Promise<AgentResponse> => {
     throw createError({ statusCode: 503, message: 'No API key is set. Add NUXT_ANTHROPIC_API_KEY to .env and restart the server.' })
 
   const pricing = await getTomorrowPrices()
+  // Without live prices a plan would be meaningless, so stop before spending any tokens.
+  if (pricing.source === 'sample') throw createError({ statusCode: 503, message: pricing.problem })
+
   const horizonStart = pricing.prices[0]!.start
   const horizonEnd = pricing.prices.at(-1)!.end
   const results: WindowResult[] = []
@@ -62,7 +65,7 @@ Planning context:
 - First call the tool with the constraints exactly as the user gave them. Never relax one silently.
 - If that is infeasible, call the tool again with the smallest change that makes it work, and say which constraint you changed.
 - If the load or duration is missing, ask for it instead of guessing.
-- Write plain text without markdown, and give times as HH:mm.${pricing.source === 'sample' ? '\n- These are sample prices, not live market data. Say so.' : ''}`
+- Write plain text without markdown, and give times as HH:mm.`
 
   try {
     const client = new Anthropic({ apiKey: anthropicApiKey, timeout: 60_000, maxRetries: 1 })
