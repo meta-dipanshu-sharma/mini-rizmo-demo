@@ -1,6 +1,7 @@
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
   devtools: { enabled: false },
+  modules: ['@vercel/analytics'],
   css: ['~/assets/css/main.css'],
   // Serve all CSS as one stylesheet. Nuxt can't inline scoped styles that live in separate files.
   features: { inlineStyles: false },

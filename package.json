@@ -11,6 +11,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "chart.js": "^4.6.3",
     "groq-sdk": "^1.6.0",
     "nuxt": "^4.7.1",
@@ -28,6 +29,9 @@
     },
     "readdir-glob": {
       "minimatch": "^11.0.20"
+    },
+    "@vercel/analytics": {
+      "vue-router": "^5.5.3"
     }
   },
   "engines": {
