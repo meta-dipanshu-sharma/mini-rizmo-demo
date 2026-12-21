@@ -1,5 +1,7 @@
 # Mini-RIZMO
 
+**Live demo:** https://mini-rizmo-demo.vercel.app
+
 Mini-RIZMO is a small demo of an energy planning agent for industrial sites. Electricity prices in
 Germany change every 15 minutes, so running a furnace or a pump at the right time of day can cost
 noticeably less. Describe the job in plain words, such as "Run a 500 kW furnace for 4 hours between
