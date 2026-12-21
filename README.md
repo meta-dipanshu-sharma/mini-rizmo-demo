@@ -1,11 +1,27 @@
 # Mini-RIZMO
 
-Give it a flexible load and a deadline. It finds the cheapest window in tomorrow's German
-day-ahead prices and explains the plan.
+Mini-RIZMO is a small demo of an energy planning agent for industrial sites. Electricity prices in
+Germany change every 15 minutes, so running a furnace or a pump at the right time of day can cost
+noticeably less. Describe the job in plain words, such as "Run a 500 kW furnace for 4 hours between
+07:00 and 18:00", and it finds the cheapest time to run it tomorrow, shows what you save and
+explains the plan.
 
-Claude only turns the request into a call to a deterministic optimiser and explains the result.
-Every number in the plan card comes straight from the optimiser, and a request that breaks a
-constraint is refused with a reason.
+The idea behind it is to let AI handle the language and ordinary code handle the numbers. Claude
+turns the request into a call to a deterministic optimiser and explains the result. Every number in
+the plan card comes straight from the optimiser, and a request that breaks a constraint is refused
+with a reason.
+
+## How it was built
+
+The first working version was built quickly with [Claude Code](https://claude.com/claude-code) from a
+single prompt: live prices, the optimiser with tests, the agent and one page. It was then refactored
+in small steps:
+
+- Upgraded from Nuxt 3 to Nuxt 4, which cleared the known dependency vulnerabilities at the time.
+- Moved styles into one CSS file per component and improved accessibility.
+- Cached prices, and stopped calling Claude when live prices are missing, to save tokens.
+
+Built with Nuxt 4, TypeScript, Chart.js, Vitest and the Anthropic SDK.
 
 ## Run it
 
